@@ -1,0 +1,46 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16   # PostgreSQL 16 with the pgvector extension preinstalled
+    environment:
+      POSTGRES_USER: medassist
+      POSTGRES_PASSWORD: medassist   # local development only
+      POSTGRES_DB: medassist
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medassist -d medassist"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql+psycopg2://medassist:medassist@db:5432/medassist
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: ${LLM_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      VECTOR_STORE: ${VECTOR_STORE:-pgvector}
+      APP_ENV: ${APP_ENV:-local}
+      API_KEY: ${API_KEY:-}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+      READ_ONLY_API_KEY: ${READ_ONLY_API_KEY:-}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-0}
+      RUN_RATE_LIMIT_PER_MINUTE: ${RUN_RATE_LIMIT_PER_MINUTE:-0}
+      LLM_INPUT_PRICE_PER_1M: ${LLM_INPUT_PRICE_PER_1M:-0}
+      LLM_OUTPUT_PRICE_PER_1M: ${LLM_OUTPUT_PRICE_PER_1M:-0}
+      BUDGET_DAILY_TOKENS: ${BUDGET_DAILY_TOKENS:-0}
+      BUDGET_DAILY_COST: ${BUDGET_DAILY_COST:-0}
+      BUDGET_MAX_CALLS_PER_CASE: ${BUDGET_MAX_CALLS_PER_CASE:-0}
+      PHI_REDACTION_MODE: ${PHI_REDACTION_MODE:-redact}
+      AI_RUNS_ENABLED: ${AI_RUNS_ENABLED:-true}
+      DATA_DIR: /app/data
+    ports: ["8000:8000"]
+    # Applies migrations on start, then serves. Seed/ingest are separate one-off commands (see README).
+    command: sh -c "alembic upgrade head && uvicorn app.main:app_factory --factory --host 0.0.0.0 --port 8000"
+
+volumes:
+  pgdata:

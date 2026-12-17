@@ -1,0 +1,12 @@
+{
+  "patient_id": "P003",
+  "age": 45,
+  "gender": "female",
+  "symptoms": [
+    "wheezing",
+    "night cough",
+    "shortness of breath"
+  ],
+  "clinical_question": "What additional information is needed to assess asthma control for this patient?",
+  "additional_context": "SYNTHETIC / DEMONSTRATION CASE"
+}

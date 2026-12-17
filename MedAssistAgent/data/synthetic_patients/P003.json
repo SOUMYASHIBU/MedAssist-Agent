@@ -1,0 +1,19 @@
+{
+  "patient_id": "P003",
+  "age": 45,
+  "gender": "female",
+  "is_synthetic": true,
+  "medical_history": [
+    "asthma (SYNTHETIC)"
+  ],
+  "allergies": [],
+  "medications": [
+    {
+      "name": "salbutamol inhaler",
+      "dose": null,
+      "frequency": "as needed",
+      "active": true
+    }
+  ],
+  "lab_results": []
+}

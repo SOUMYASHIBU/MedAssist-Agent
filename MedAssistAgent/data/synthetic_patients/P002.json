@@ -1,0 +1,45 @@
+{
+  "patient_id": "P002",
+  "age": 71,
+  "gender": "female",
+  "is_synthetic": true,
+  "medical_history": [
+    "atrial fibrillation (SYNTHETIC)",
+    "hypertension (SYNTHETIC)"
+  ],
+  "allergies": [
+    "sulfa drugs"
+  ],
+  "medications": [
+    {
+      "name": "warfarin",
+      "dose": "5 mg",
+      "frequency": "once daily",
+      "active": true
+    },
+    {
+      "name": "amlodipine",
+      "dose": "5 mg",
+      "frequency": "once daily",
+      "active": true
+    }
+  ],
+  "lab_results": [
+    {
+      "test_name": "INR",
+      "value": 3.8,
+      "unit": "ratio",
+      "reference_low": 2.0,
+      "reference_high": 3.0,
+      "collected_at": "2026-09-01"
+    },
+    {
+      "test_name": "Hemoglobin",
+      "value": 10.9,
+      "unit": "g/dL",
+      "reference_low": 12.0,
+      "reference_high": 15.5,
+      "collected_at": "2026-09-01"
+    }
+  ]
+}

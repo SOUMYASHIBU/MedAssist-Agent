@@ -1,0 +1,12 @@
+{
+  "patient_id": "P001",
+  "age": 58,
+  "gender": "male",
+  "symptoms": [
+    "increased thirst",
+    "fatigue",
+    "blurred vision"
+  ],
+  "clinical_question": "Review glycemic control and medication monitoring considerations given the recent lab results.",
+  "additional_context": "SYNTHETIC / DEMONSTRATION CASE"
+}

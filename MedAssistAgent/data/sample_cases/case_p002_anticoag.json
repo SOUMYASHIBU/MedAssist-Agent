@@ -1,0 +1,11 @@
+{
+  "patient_id": "P002",
+  "age": 71,
+  "gender": "female",
+  "symptoms": [
+    "easy bruising",
+    "nosebleeds"
+  ],
+  "clinical_question": "What anticoagulation monitoring considerations apply given the latest INR result?",
+  "additional_context": "SYNTHETIC / DEMONSTRATION CASE"
+}
